@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, Nandini! ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Snowflakes */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 1.5rem;
+            text-shadow: 0 0 5px #fff;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+        
+        /* Page container */
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Border decoration */
+        .page-border {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .border-top, .border-bottom {
+            position: absolute;
+            height: 30px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #ff0000,
+                #ff0000 10px,
+                #ffffff 10px,
+                #ffffff 20px
+            );
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+        
+        .border-top {
+            top: 0;
+        }
+        
+        .border-bottom {
+            bottom: 0;
+        }
+        
+        .border-left, .border-right {
+            position: absolute;
+            width: 30px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                #ff0000,
+                #ff0000 10px,
+                #ffffff 10px,
+                #ffffff 20px
+            );
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+        
+        .border-left {
+            left: 0;
+        }
+        
+        .border-right {
+            right: 0;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid #ff0000;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 0, 0, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.7);
+        }
+        
+        .nav-btn.active {
+            background: rgba(255, 0, 0, 0.5);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Page styling */
+        .page {
+            display: none;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 3.5rem;
+            margin: 20px 0;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            letter-spacing: 2px;
+        }
+        
+        h2 {
+            color: #ffd700;
+            text-align: center;
+            margin: 30px 0 20px;
+            font-size: 2.2rem;
+        }
+        
+        .content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+        
+        .romantic-lines {
+            background: rgba(139, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+        
+        .romantic-lines p {
+            font-style: italic;
+            font-size: 1.4rem;
+            margin: 15px 0;
+            color: #ffd700;
+        }
+        
+        /* 3D Scene Container */
+        #scene-container {
+            width: 100%;
+            height: 400px;
+            margin: 30px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Games section */
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .game-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #ffd700;
+            transition: transform 0.3s ease;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            background: rgba(139, 0, 0, 0.3);
+        }
+        
+        .game-card h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .game-content {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+        }
+        
+        .btn:hover {
+            background: #ffd700;
+            color: #b21f1f;
+            transform: scale(1.05);
+        }
+        
+        /* Christmas Tree Game */
+        #tree-container {
+            width: 200px;
+            height: 300px;
+            position: relative;
+            margin: 20px auto;
+        }
+        
+        .tree-base {
+            width: 40px;
+            height: 30px;
+            background: #8B4513;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .tree-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 80px solid #228B22;
+        }
+        
+        .layer1 { bottom: 30px; }
+        .layer2 { bottom: 90px; border-bottom-width: 70px; }
+        .layer3 { bottom: 150px; border-bottom-width: 60px; }
+        .layer4 { bottom: 200px; border-bottom-width: 50px; }
+        
+        .star {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffd700;
+            font-size: 2rem;
+        }
+        
+        .ornament {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #ff0000;
+        }
+        
+        /* Memory Game */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+        
+        .card {
+            width: 60px;
+            height: 60px;
+            background: #ff0000;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .card.flipped {
+            transform: rotateY(180deg);
+            background: #ffd700;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 1.2rem;
+            color: #ffd700;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.7);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .romantic-lines p {
+                font-size: 1.2rem;
+            }
+            
+            .games-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Border decoration -->
+    <div class="page-border">
+        <div class="border-top"></div>
+        <div class="border-bottom"></div>
+        <div class="border-left"></div>
+        <div class="border-right"></div>
+    </div>
+    
+    <div class="page-container">
+        <nav>
+            <button class="nav-btn active" data-page="1">Home</button>
+            <button class="nav-btn" data-page="2">Romantic Wishes</button>
+            <button class="nav-btn" data-page="3">Christmas Games</button>
+        </nav>
+        
+        <!-- Page 1: Home -->
+        <div id="page1" class="page active">
+            <h1>Merry Christmas, Nandini! ❤️</h1>
+            <div class="content">
+                <p>My dearest Nandini, as the snow falls gently and the Christmas lights twinkle, I'm thinking of you more than ever.</p>
+                <p>This special day is even more magical because I get to share it with you. May your Christmas be filled with joy, warmth, and all the love you deserve.</p>
+                
+                <div id="scene-container"></div>
+                
+                <p>Every moment with you feels like a Christmas miracle. I hope this season brings you as much happiness as you've brought into my life.</p>
+            </div>
+        </div>
+        
+        <!-- Page 2: Romantic Wishes -->
+        <div id="page2" class="page">
+            <h1>For My Beautiful Nandini</h1>
+            <div class="romantic-lines">
+                <p>Like the stars that light up the winter sky, your smile brightens my darkest days.</p>
+                <p>In the warmth of your embrace, I've found my forever Christmas.</p>
+                <p>May our love story be as timeless as the magic of Christmas morning.</p>
+                <p>With every snowflake that falls, my love for you grows deeper.</p>
+                <p>You are the greatest gift I could ever receive, not just at Christmas, but every day of my life.</p>
+                <p>In your eyes, I see the sparkle of Christmas lights and the promise of endless love.</p>
+            </div>
+            <div class="content">
+                <p>Nandini, you make every season feel like Christmas with your warmth, kindness, and the love you share so freely.</p>
+                <p>As we celebrate this magical time of year, I'm reminded of how blessed I am to have you in my life.</p>
+                <p>May our future be filled with countless Christmas mornings together, wrapped in love and joy.</p>
+            </div>
+        </div>
+        
+        <!-- Page 3: Christmas Games -->
+        <div id="page3" class="page">
+            <h1>Christmas Fun for Nandini!</h1>
+            <div class="games-container">
+                <div class="game-card">
+                    <h3>Decorate the Tree</h3>
+                    <div class="game-content">
+                        <div id="tree-container">
+                            <div class="star">★</div>
+                            <div class="tree-layer layer4"></div>
+                            <div class="tree-layer layer3"></div>
+                            <div class="tree-layer layer2"></div>
+                            <div class="tree-layer layer1"></div>
+                            <div class="tree-base"></div>
+                        </div>
+                        <button class="btn" id="add-ornament">Add Ornament</button>
+                        <p>Click to decorate the tree with colorful ornaments!</p>
+                    </div>
+                </div>
+                
+                <div class="game-card">
+                    <h3>Christmas Memory Match</h3>
+                    <div class="game-content">
+                        <div class="memory-game" id="memory-game">
+                            <!-- Cards will be generated by JavaScript -->
+                        </div>
+                        <button class="btn" id="reset-game">Reset Game</button>
+                        <p>Match the Christmas symbols to win!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with ❤️ for Nandini | Merry Christmas 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create snowflakes
+        function createSnowflakes() {
+            const snowflakesContainer = document.body;
+            const snowflakeCount = 100;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '❄';
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.opacity = Math.random();
+                snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                snowflakesContainer.appendChild(snowflake);
+                
+                // Remove snowflake after animation completes
+                setTimeout(() => {
+                    snowflake.remove();
+                }, 5000);
+            }
+        }
+        
+        // Create 3D Christmas scene
+        function create3DScene() {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 400, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(document.getElementById('scene-container').offsetWidth, 400);
+            document.getElementById('scene-container').appendChild(renderer.domElement);
+            
+            // Create Christmas tree
+            const treeGroup = new THREE.Group();
+            
+            // Tree trunk
+            const trunkGeometry = new THREE.CylinderGeometry(0.5, 0.7, 2, 8);
+            const trunkMaterial = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
+            const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
+            trunk.position.y = 1;
+            treeGroup.add(trunk);
+            
+            // Tree layers
+            const treeMaterial = new THREE.MeshLambertMaterial({ color: 0x228B22 });
+            for (let i = 0; i < 4; i++) {
+                const layerGeometry = new THREE.ConeGeometry(3 - i*0.5, 4 - i, 8);
+                const layer = new THREE.Mesh(layerGeometry, treeMaterial);
+                layer.position.y = 3 + i*2.5;
+                treeGroup.add(layer);
+            }
+            
+            // Star on top
+            const starGeometry = new THREE.ConeGeometry(0.8, 2, 5);
+            const starMaterial = new THREE.MeshLambertMaterial({ color: 0xFFD700 });
+            const star = new THREE.Mesh(starGeometry, starMaterial);
+            star.rotation.x = Math.PI / 2;
+            star.position.y = 12;
+            treeGroup.add(star);
+            
+            scene.add(treeGroup);
+            
+            // Add ornaments
+            const ornamentColors = [0xFF0000, 0x0000FF, 0xFFFF00, 0xFF00FF];
+            for (let i = 0; i < 20; i++) {
+                const size = Math.random() * 0.3 + 0.2;
+                const ornamentGeometry = new THREE.SphereGeometry(size, 16, 16);
+                const ornamentMaterial = new THREE.MeshLambertMaterial({ 
+                    color: ornamentColors[Math.floor(Math.random() * ornamentColors.length)] 
+                });
+                const ornament = new THREE.Mesh(ornamentGeometry, ornamentMaterial);
+                
+                // Position on tree
+                const angle = Math.random() * Math.PI * 2;
+                const radius = 1 + Math.random() * 1.5;
+                const height = 3 + Math.random() * 8;
+                
+                ornament.position.x = Math.cos(angle) * radius;
+                ornament.position.z = Math.sin(angle) * radius;
+                ornament.position.y = height;
+                
+                treeGroup.add(ornament);
+            }
+            
+            // Add lights
+            const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 0.8);
+            directionalLight.position.set(5, 10, 7);
+            scene.add(directionalLight);
+            
+            // Position camera
+            camera.position.z = 15;
+            camera.position.y = 5;
+            
+            // Add snowflakes in 3D scene
+            const snowflakes = [];
+            for (let i = 0; i < 100; i++) {
+                const snowflakeGeometry = new THREE.SphereGeometry(0.1, 8, 8);
+                const snowflakeMaterial = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+                const snowflake = new THREE.Mesh(snowflakeGeometry, snowflakeMaterial);
+                
+                snowflake.position.x = (Math.random() - 0.5) * 20;
+                snowflake.position.y = Math.random() * 15;
+                snowflake.position.z = (Math.random() - 0.5) * 20;
+                
+                snowflake.userData = {
+                    speed: Math.random() * 0.1 + 0.02,
+                    sway: Math.random() * 0.1
+                };
+                
+                scene.add(snowflake);
+                snowflakes.push(snowflake);
+            }
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                // Rotate tree slowly
+                treeGroup.rotation.y += 0.005;
+                
+                // Animate snowflakes
+                snowflakes.forEach(snowflake => {
+                    snowflake.position.y -= snowflake.userData.speed;
+                    snowflake.position.x += Math.sin(snowflake.position.y) * snowflake.userData.sway;
+                    
+                    // Reset snowflake when it goes below scene
+                    if (snowflake.position.y < -5) {
+                        snowflake.position.y = 15;
+                        snowflake.position.x = (Math.random() - 0.5) * 20;
+                        snowflake.position.z = (Math.random() - 0.5) * 20;
+                    }
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = document.getElementById('scene-container').offsetWidth / 400;
+                camera.updateProjectionMatrix();
+                renderer.setSize(document.getElementById('scene-container').offsetWidth, 400);
+            });
+        }
+        
+        // Tree decoration game
+        function initTreeGame() {
+            const treeContainer = document.getElementById('tree-container');
+            const addOrnamentBtn = document.getElementById('add-ornament');
+            
+            addOrnamentBtn.addEventListener('click', () => {
+                const ornament = document.createElement('div');
+                ornament.classList.add('ornament');
+                
+                // Random color
+                const colors = ['#ff0000', '#0000ff', '#ffff00', '#ff00ff', '#00ff00'];
+                ornament.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random position on tree
+                const left = 50 + (Math.random() - 0.5) * 60;
+                const top = 30 + Math.random() * 200;
+                
+                ornament.style.left = left + '%';
+                ornament.style.top = top + 'px';
+                
+                treeContainer.appendChild(ornament);
+            });
+        }
+        
+        // Memory game
+        function initMemoryGame() {
+            const gameBoard = document.getElementById('memory-game');
+            const resetBtn = document.getElementById('reset-game');
+            const symbols = ['🎄', '🎅', '🎁', '❄️', '🦌', '🔔', '🌟', '🍪'];
+            let cards = [];
+            let flippedCards = [];
+            let matchedPairs = 0;
+            
+            function createCards() {
+                gameBoard.innerHTML = '';
+                cards = [];
+                flippedCards = [];
+                matchedPairs = 0;
+                
+                // Create pairs of symbols
+                const gameSymbols = [...symbols, ...symbols];
+                
+                // Shuffle array
+                for (let i = gameSymbols.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [gameSymbols[i], gameSymbols[j]] = [gameSymbols[j], gameSymbols[i]];
+                }
+                
+                // Create card elements
+                gameSymbols.forEach((symbol, index) => {
+                    const card = document.createElement('div');
+                    card.classList.add('card');
+                    card.dataset.symbol = symbol;
+                    card.dataset.index = index;
+                    
+                    card.addEventListener('click', () => flipCard(card));
+                    gameBoard.appendChild(card);
+                    cards.push(card);
+                });
+            }
+            
+            function flipCard(card) {
+                if (flippedCards.length < 2 && !card.classList.contains('flipped')) {
+                    card.classList.add('flipped');
+                    card.textContent = card.dataset.symbol;
+                    flippedCards.push(card);
+                    
+                    if (flippedCards.length === 2) {
+                        setTimeout(() => {
+                            const [card1, card2] = flippedCards;
+                            
+                            if (card1.dataset.symbol === card2.dataset.symbol) {
+                                // Match found
+                                matchedPairs++;
+                                flippedCards = [];
+                                
+                                if (matchedPairs === symbols.length) {
+                                    setTimeout(() => {
+                                        alert('Congratulations! You matched all the Christmas symbols! 🎉');
+                                    }, 500);
+                                }
+                            } else {
+                                // No match - flip back
+                                card1.classList.remove('flipped');
+                                card2.classList.remove('flipped');
+                                card1.textContent = '';
+                                card2.textContent = '';
+                                flippedCards = [];
+                            }
+                        }, 1000);
+                    }
+                }
+            }
+            
+            resetBtn.addEventListener('click', createCards);
+            createCards();
+        }
+        
+        // Page navigation
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const pageId = button.dataset.page;
+                
+                // Update active button
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+                
+                // Show selected page
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                document.getElementById(`page${pageId}`).classList.add('active');
+            });
+        });
+        
+        // Initialize everything when page loads
+        window.addEventListener('load', () => {
+            createSnowflakes();
+            create3DScene();
+            initTreeGame();
+            initMemoryGame();
+            
+            // Create snowflakes continuously
+            setInterval(createSnowflakes, 1000);
+        });
+    </script>
+</body>
+</html>
